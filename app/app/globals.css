@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/*
+ * Rays theme — refined teal accent, premium dark/light modes.
+ */
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-rays-bg: var(--rays-bg);
+  --color-rays-fg: var(--rays-fg);
+  --color-rays-surface: var(--rays-surface);
+  --color-rays-muted: var(--rays-muted);
+  --color-rays-accent: var(--rays-accent);
+  --color-rays-accent-subtle: var(--rays-accent-subtle);
+  --color-rays-border: var(--rays-border); /* New border variable */
+
+  --animate-fade-in-up: fadeInUp 0.5s ease-out forwards;
+}
+
+:root {
+  /* Light Mode */
+  --rays-bg: #f5f5f4; /* Stone 100 - slightly warmer/softer than pure white */
+  --rays-fg: #1c1917; /* Stone 900 */
+  --rays-surface: #ffffff; /* Pure white for cards */
+  --rays-muted: #78716c; /* Stone 500 */
+  --rays-accent: #0d9488; /* Teal 600 - slightly more vibrant */
+  --rays-accent-subtle: #f0fdfa; /* Teal 50 */
+  --rays-border: #e7e5e4; /* Stone 200 */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark Mode */
+    --rays-bg: #0c0a09; /* Stone 950 - deep dark */
+    --rays-fg: #fafaf9; /* Stone 50 */
+    --rays-surface: #1c1917; /* Stone 900 */
+    --rays-muted: #a8a29e; /* Stone 400 */
+    --rays-accent: #2dd4bf; /* Teal 400 - bright punchy teal */
+    --rays-accent-subtle: #134e4a; /* Teal 900 */
+    --rays-border: #292524; /* Stone 800 */
+  }
+}
+
+/* Base styles */
+html {
+  background: var(--rays-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--rays-bg);
+  color: var(--rays-fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utilities not covered effectively by default Tailwind or need specific overrides */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass {
+    background: rgba(12, 10, 9, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
